@@ -14,8 +14,8 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
-lib64/
+/lib/
+/lib64/
 parts/
 sdist/
 var/
@@ -218,3 +218,24 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Lydara additions ---
+
+# Env files: ignore every variant, but keep the committed template
+.env.*
+!.env.example
+
+# Secrets and keys
+*.pem
+*.key
+
+# Frontend
+node_modules/
+
+# Terraform (state files can contain secrets)
+.terraform/
+*.tfstate
+*.tfstate.*
+
+# OS junk
+.DS_Store
