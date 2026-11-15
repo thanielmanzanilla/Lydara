@@ -1,0 +1,9 @@
+[project]
+name = "lydara-backend"
+version = "0.1.0"
+description = "Lydara API: FastAPI back end"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi[standard]>=0.163.0",
+]
