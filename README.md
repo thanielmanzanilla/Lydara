@@ -1,24 +1,43 @@
+# Lydara
 
-# About Lydara
+A web app for researching investments, analyzing a portfolio, and learning
+about finance. It's a personal project, built to learn software engineering
+and cloud (AWS) skills.
 
-**Lydara** is an AI-powered investment research and financial education platform designed to help people research stocks and ETFs, analyze their portfolios, explore investment strategies, and make more informed financial decisions.
+Named after Lydia, the ancient kingdom that minted the first coins.
 
-Investing research can be overwhelming and time-consuming, often requiring investors to navigate multiple sources for financial news, company fundamentals, valuations, and market trends.
+## Status
 
-Lydara aims to simplify this process by bringing investment research, portfolio analytics, and interactive financial visualizations into one accessible platform.
+Early development. Right now the project has a FastAPI backend with a
+`/health` endpoint, automated tests, and CI. Features come next.
 
-Whether you're a beginner learning about investing or an experienced investor evaluating opportunities, Lydara is designed to make financial information easier to understand and explore.
+## Planned features
 
-## Why Lydara?
+**Phase 1 (no AI, no login):**
+- Enter your own transactions manually
+- See portfolio analytics (holdings, returns, growth)
+- Learn finance concepts alongside the numbers
+- US stocks only, in USD
 
-The name **Lydara** is inspired by the ancient Kingdom of Lydia, one of the earliest civilizations known for developing coinage.
+**Later:**
+- AI that explains the finished numbers in plain language. The code always
+  fetches and calculates the data, and the AI never invents or changes numbers.
 
-Just as Lydia helped shape the history of money, Lydara aims to make understanding money and investing more accessible through modern technology.
+## Tech stack
 
-## Project Status
+- **Backend:** Python 3.13, FastAPI, pydantic-settings
+- **Tooling:** uv, pytest, ruff, GitHub Actions
+- **Planned:** PostgreSQL, React + TypeScript, Docker Compose, Terraform, AWS
 
-🚧 **Early Development — Phase 1 (MVP)**
+## Run the backend locally
 
-Lydara is currently in its early development stage, focusing on building the foundation for portfolio tracking, stock and ETF research, financial visualizations, and interactive investment simulations.
+You need [uv](https://docs.astral.sh/uv/) installed.
 
-AI-powered research automation and more advanced analytics are planned for future phases.
+```bash
+cd backend
+uv sync
+uv run fastapi dev app/main.py
+```
+
+Then open http://127.0.0.1:8000/health. API docs are at `/docs` when running
+in `local`
