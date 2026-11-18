@@ -1,0 +1,50 @@
+# Runs our checks on every push to main and on every pull request.
+name: CI
+
+# When the workflow runs: pushes to main, and any pull request.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  # A job is a group of steps that runs on one fresh machine. This one is named "test".
+  test:
+    # The machine type: a fresh Linux virtual machine provided by GitHub.
+    runs-on: ubuntu-latest
+
+    # Run every "run:" command below from the backend/ folder, as if we'd typed
+    # "cd backend" first. Our Python project lives there.
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      # Step 1: download a copy of the repository onto the machine.
+      # Without this, the fresh machine would have no code to check.
+      - name: Check out the code
+        uses: actions/checkout@v6
+
+      # Step 2: install uv, the tool that manages our Python environment.
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+
+      # Step 3: create the virtual environment and install the exact versions of
+      # every package from uv.lock, the same as on your laptop.
+      - name: Install dependencies
+        run: uv sync
+
+      # Step 4: lint. Catches likely mistakes, such as unused imports.
+      - name: Lint with ruff
+        run: uv run ruff check .
+
+      # Step 5: check formatting. --check only reports problems; it doesn't rewrite files.
+      - name: Check formatting with ruff
+        run: uv run ruff format --check .
+
+      # Step 6: run the tests.
+      # APP_MODE=test selects fake data and no live providers, as in our design.
+      - name: Run tests
+        run: uv run pytest
+        env:
+          APP_MODE: test
