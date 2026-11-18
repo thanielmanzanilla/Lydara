@@ -20,6 +20,8 @@ Check that APP_MODE falls back to "demo" when it isn't set.
 "demo" is the safe default: fake data and no live Finnhub calls. If
 someone forgets to set APP_MODE, the app ends up in the harmless mode.
 """
+
+
 def test_app_mode_defaults_to_demo(monkeypatch):
     # monkeypatch is a pytest helper, passed in as a parameter. It changes the
     # environment for this test only, then restores it afterward.
@@ -40,6 +42,8 @@ Check that Settings reads APP_MODE from the environment.
 The value is "local", which differs from the default ("demo"). If the
 variable were ignored, the default would come back and this test would fail.
 """
+
+
 def test_app_mode_reads_environment(monkeypatch):
     # setenv sets APP_MODE to "local" for this test only.
     monkeypatch.setenv("APP_MODE", "local")
@@ -53,6 +57,8 @@ Check that a value outside "local", "demo" and "test" is rejected.
 A typo in APP_MODE should stop the app at startup with a clear error,
 instead of letting it run in an unknown mode.
 """
+
+
 def test_invalid_app_mode_is_rejected(monkeypatch):
     # BANANA is an obviously invalid mode. Any value outside the allowed list works.
     monkeypatch.setenv("APP_MODE", "BANANA")

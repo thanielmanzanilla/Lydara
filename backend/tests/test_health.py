@@ -17,6 +17,8 @@ Check that GET /health answers 200 with {"status": "ok"}.
 /health is how a server says "I'm alive". Later, AWS will call it to
 decide whether the app is running.
 """
+
+
 def test_health_returns_ok():
     # Send a GET request to /health, like a browser would, and keep the response.
     response = client.get("/health")

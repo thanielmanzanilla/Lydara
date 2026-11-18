@@ -17,6 +17,8 @@ The configuration for Lydara.
 Each field below can be set with an environment variable of the same name,
 in uppercase. For example, the field app_mode is set by APP_MODE.
 """
+
+
 class Settings(BaseSettings):
     # The field's name is app_mode, and the matching environment variable is APP_MODE.
     # Literal["local", "demo", "test"] means only these exact strings are accepted:
