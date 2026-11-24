@@ -9,13 +9,6 @@ from fastapi import FastAPI
 # to know what to run.
 app = FastAPI()
 
-"""
-Report that the API is running.
-
-Servers and load balancers call this endpoint to check that the app is
-alive. It returns a small JSON object.
-"""
-
 
 # The decorator registers the function below as the handler for GET requests
 # to the path /health.
