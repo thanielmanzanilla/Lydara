@@ -1,0 +1,26 @@
+# Every container this project needs goes under "services".
+services:
+  # Our database service. "db" is a name we choose.
+  db:
+    # Which image (recipe) to use: Postgres version 17.
+    image: postgres:17
+
+    # Settings Postgres reads when it starts for the first time.
+    environment:
+      POSTGRES_DB: database_lydara
+      POSTGRES_USER: lydara
+      # Read the password from the .env file
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+
+    # Connect your computer's port to the container's port ("host:container").
+    ports:
+      - "5432:5432"
+
+    # Mount the named volume "pgdata" at Postgres's data folder,
+    # so the data survives when the container is deleted.
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+# Declare the named volume used above.
+volumes:
+  pgdata:
