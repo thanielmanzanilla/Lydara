@@ -14,7 +14,7 @@ services:
 
     # Connect your computer's port to the container's port ("host:container").
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
 
     # Mount the named volume "pgdata" at Postgres's data folder,
     # so the data survives when the container is deleted.
