@@ -7,7 +7,7 @@ services:
 
     # Settings Postgres reads when it starts for the first time.
     environment:
-      POSTGRES_DB: database_lydara
+      POSTGRES_DB: lydara
       POSTGRES_USER: lydara
       # Read the password from the .env file
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
