@@ -10,9 +10,10 @@ services:
       POSTGRES_DB: lydara
       POSTGRES_USER: lydara
       # Read the password from the .env file
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      # if this variable is missing or empty, stop and show this error
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
 
-    # Connect your computer's port to the container's port ("host:container").
+    # Only this computer (127.0.0.1) can reach Postgres. Format: "ip:host:container".
     ports:
       - "127.0.0.1:5432:5432"
 
