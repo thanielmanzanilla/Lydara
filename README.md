@@ -1,6 +1,6 @@
 # Lydara
 
-A web app for researching investments, analyzing a portfolio, and learning
+A web app for tracking investments, analyzing a portfolio, and learning
 about finance. It's a personal project, built to learn software engineering
 and cloud (AWS) skills.
 
@@ -8,14 +8,21 @@ Named after Lydia, the ancient kingdom that minted the first coins.
 
 ## Status
 
-Early development. Right now the project has a FastAPI backend with a
-`/health` endpoint, automated tests, and CI. Features come next.
+Early development. So far:
+- FastAPI backend with a `/health` endpoint and settings for local, demo and test modes
+- PostgreSQL database running in Docker, connected to the backend
+- React + TypeScript frontend (starter setup)
+- Automated tests and CI on every pull request
+
+Features come next, starting with a growth calculator.
 
 ## Planned features
 
-**Phase 1 (no AI, no login):**
-- Enter your own transactions manually
-- See portfolio analytics (holdings, returns, growth)
+**Version 1:**
+- Growth calculator (how an investment grows over time)
+- Enter your own transactions and track your holdings
+- Portfolio analytics (returns, allocation, gains and losses)
+- Watchlist with key company info
 - Learn finance concepts alongside the numbers
 - US stocks only, in USD
 
@@ -25,13 +32,32 @@ Early development. Right now the project has a FastAPI backend with a
 
 ## Tech stack
 
-- **Backend:** Python 3.13, FastAPI, pydantic-settings
-- **Tooling:** uv, pytest, ruff, GitHub Actions
-- **Planned:** PostgreSQL, React + TypeScript, Docker Compose, Terraform, AWS
+- **Backend:** Python 3.13, FastAPI, pydantic-settings, SQLAlchemy
+- **Database:** PostgreSQL (Docker Compose)
+- **Frontend:** React, TypeScript, Vite
+- **Tooling:** uv, pytest, Ruff, Oxlint, GitHub Actions
+- **Planned:** Terraform, AWS (EC2, S3, CloudFront)
 
-## Run the backend locally
+## Run it locally
 
-You need [uv](https://docs.astral.sh/uv/) installed.
+You need [uv](https://docs.astral.sh/uv/), [Docker Desktop](https://www.docker.com/products/docker-desktop/)
+and [Node.js](https://nodejs.org/) installed.
+
+**1. Set up your environment file** (from the repo root):
+
+```bash
+cp .env.example .env
+```
+
+Then open `.env` and set your own password in both lines.
+
+**2. Start the database:**
+
+```bash
+docker compose up -d
+```
+
+**3. Run the backend:**
 
 ```bash
 cd backend
@@ -39,5 +65,26 @@ uv sync
 uv run fastapi dev app/main.py
 ```
 
+The API runs at http://127.0.0.1:8000, and the docs page at http://127.0.0.1:8000/docs.
+
+**4. Run the tests:**
+
+```bash
+cd backend
+uv run pytest
+```
+
+**5. Run the frontend:**
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+The frontend runs at http://localhost:5173.
+uv sync
+uv run fastapi dev app/main.py
+```
 Then open http://127.0.0.1:8000/health. API docs are at `/docs` when running
 in `local`
