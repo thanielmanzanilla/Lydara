@@ -44,9 +44,3 @@ Features come next, starting with a growth calculator.
 - **Frontend:** React, TypeScript, Vite
 - **Tooling:** uv, pytest, Ruff, Oxlint, GitHub Actions
 - **Planned:** Terraform, AWS (EC2, S3, CloudFront)
-The frontend runs at http://localhost:5173.
-uv sync
-uv run fastapi dev app/main.py
-```
-Then open http://127.0.0.1:8000/health. API docs are at `/docs` when running
-in `local`
