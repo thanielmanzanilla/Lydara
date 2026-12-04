@@ -29,6 +29,13 @@ Features come next, starting with a growth calculator.
 **Later:**
 - AI that explains the finished numbers in plain language. The code always
   fetches and calculates the data, and the AI never invents or changes numbers.
+- Daily news summary and top stories for the stocks you follow
+- Earnings and IPO calendars
+- Market overview: major index prices and a market heatmap
+- Market movers: biggest gainers and losers, high-volume and most volatile stocks
+- Company financials and earnings reports for stocks you track
+- Community trends: what people are talking about on Reddit and X
+- Lists of the world's largest companies and employers
 
 ## Tech stack
 
@@ -37,51 +44,6 @@ Features come next, starting with a growth calculator.
 - **Frontend:** React, TypeScript, Vite
 - **Tooling:** uv, pytest, Ruff, Oxlint, GitHub Actions
 - **Planned:** Terraform, AWS (EC2, S3, CloudFront)
-
-## Run it locally
-
-You need [uv](https://docs.astral.sh/uv/), [Docker Desktop](https://www.docker.com/products/docker-desktop/)
-and [Node.js](https://nodejs.org/) installed.
-
-**1. Set up your environment file** (from the repo root):
-
-```bash
-cp .env.example .env
-```
-
-Then open `.env` and set your own password in both lines.
-
-**2. Start the database:**
-
-```bash
-docker compose up -d
-```
-
-**3. Run the backend:**
-
-```bash
-cd backend
-uv sync
-uv run fastapi dev app/main.py
-```
-
-The API runs at http://127.0.0.1:8000, and the docs page at http://127.0.0.1:8000/docs.
-
-**4. Run the tests:**
-
-```bash
-cd backend
-uv run pytest
-```
-
-**5. Run the frontend:**
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
 The frontend runs at http://localhost:5173.
 uv sync
 uv run fastapi dev app/main.py
