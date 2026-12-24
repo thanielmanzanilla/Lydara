@@ -48,3 +48,33 @@ jobs:
         run: uv run pytest
         env:
           APP_MODE: test
+
+  # A second job, "frontend", runs in parallel on its own fresh machine.
+  frontend:
+    runs-on: ubuntu-latest
+
+    # Run every "run:" command from the frontend/ folder.
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      # Download the repo onto GitHub's machine.
+      - name: Check out the code
+        uses: actions/checkout@v6
+
+      # Install Node.js.
+      - name: Install Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      # Install the exact packages from package-lock.json.
+      - name: Install packages
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
