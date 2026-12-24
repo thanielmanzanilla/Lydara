@@ -7,7 +7,8 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
     proxy: {
-      '/api': 'http://127.0.0.1:8000',
+      // Send /api requests to the backend. Set API_URL to point somewhere else.
+      '/api': process.env.API_URL ?? 'http://127.0.0.1:8000',
     },
   },
 })

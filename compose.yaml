@@ -5,6 +5,13 @@ services:
     # Which image (recipe) to use: Postgres version 17.
     image: postgres:17
 
+    # Ready only when Postgres accepts connections.
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lydara -d lydara"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
     # Settings Postgres reads when it starts for the first time.
     environment:
       POSTGRES_DB: lydara
@@ -21,6 +28,26 @@ services:
     # so the data survives when the container is deleted.
     volumes:
       - pgdata:/var/lib/postgresql/data
+
+  api:
+    build: ./backend
+    environment:
+      APP_MODE: local
+      DATABASE_URL: postgresql+psycopg://lydara:${POSTGRES_PASSWORD}@db:5432/lydara?connect_timeout=5
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build: ./frontend
+    environment:
+      API_URL: http://api:8000
+    ports:
+      - "127.0.0.1:5173:5173"
+    depends_on:
+      - api
 
 # Declare the named volume used above.
 volumes:
