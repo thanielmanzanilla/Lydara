@@ -1,0 +1,35 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens. Each one becomes Tailwind classes:
+ * --color-card gives bg-card, text-card, border-card, and so on.
+ * The rules for using them are in docs/design.md.
+ */
+@theme {
+  --color-page: #0a0b0d;
+  --color-card: #121418;
+  --color-line: #23262d;
+  --color-fg: #e4e6ea;
+  --color-muted: #8b919b;
+  --color-dim: #565c66;
+
+  --color-gold: #d4a64a;
+  --color-gold-hover: #e2b95f;
+
+  --color-gain: #22c55e;
+  --color-loss: #ef4444;
+
+  --radius-card: 4px;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-page text-sm text-fg antialiased;
+    /* Every digit has the same width, so numbers line up in columns. */
+    font-variant-numeric: tabular-nums;
+  }
+}
