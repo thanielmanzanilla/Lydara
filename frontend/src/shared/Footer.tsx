@@ -1,0 +1,9 @@
+export function Footer() {
+  return (
+    <footer className="border-t border-line">
+      <p className="mx-auto max-w-7xl px-4 py-3 text-xs text-dim">
+        For education only. Not financial advice.
+      </p>
+    </footer>
+  )
+}
