@@ -11,8 +11,8 @@ app = FastAPI()
 
 
 # The decorator registers the function below as the handler for GET requests
-# to the path /health.
-@app.get("/health")
+# to the path /api/v1/health.
+@app.get("/api/v1/health")
 def get_health():
     """
     Report that the API is running.
