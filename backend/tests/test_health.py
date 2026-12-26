@@ -19,12 +19,19 @@ decide whether the app is running.
 """
 
 
-def test_health_returns_ok():
-    # Send a GET request to /api/v1/health, like a browser would, and keep the response.
+def test_health_is_ok_when_database_works(monkeypatch):
+    monkeypatch.setattr("app.main.check_database", lambda url: "ok")
+
     response = client.get("/api/v1/health")
 
-    # 200 is the HTTP status code for success.
     assert response.status_code == 200
+    assert response.json() == {"status": "ok", "database": "ok"}
 
-    # response.json() turns the JSON body into a Python dict, so we can compare it.
-    assert response.json() == {"status": "ok"}
+
+def test_health_fails_when_database_is_down(monkeypatch):
+    monkeypatch.setattr("app.main.check_database", lambda url: "unreachable")
+
+    response = client.get("/api/v1/health")
+
+    assert response.status_code == 503
+    assert response.json() == {"status": "error", "database": "unreachable"}

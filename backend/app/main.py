@@ -1,24 +1,18 @@
-"""
-The Lydara API application.
-"""
+from fastapi import FastAPI, Response
 
-# FastAPI is the web framework. The class is what we use to create the app.
-from fastapi import FastAPI
+from app.config import Settings
+from app.database import check_database
 
-# Create the application object. The server (uvicorn) looks for the name "app"
-# to know what to run.
 app = FastAPI()
+settings = Settings()
 
 
-# The decorator registers the function below as the handler for GET requests
-# to the path /api/v1/health.
 @app.get("/api/v1/health")
-def get_health():
-    """
-    Report that the API is running.
+def get_health(response: Response):
+    database = check_database(settings.database_url)
 
-    Servers and load balancers call this endpoint to check that the app is
-    alive. It returns a small JSON object.
-    """
-    # Return a Python dict. FastAPI converts it to JSON: {"status": "ok"}.
-    return {"status": "ok"}
+    if database == "unreachable":
+        response.status_code = 503
+        return {"status": "error", "database": database}
+
+    return {"status": "ok", "database": database}
