@@ -1,6 +1,6 @@
 from decimal import Decimal
 
-from app.domain.growth import final_balance, monthly_rate
+from app.domain.growth import final_balance, monthly_rate, yearly_balances
 
 
 def test_zero_return_gives_zero_rate():
@@ -25,3 +25,16 @@ def test_contributions_with_zero_return():
 def test_starting_amount_and_contributions():
     balance = final_balance(Decimal(10000), Decimal(100), Decimal("0.07"), 10)
     assert round(balance, 2) == Decimal("36776.69")
+
+
+def test_yearly_balances_start_with_the_initial_amount():
+    points = yearly_balances(Decimal(10000), Decimal(100), Decimal("0.07"), 10)
+    assert len(points) == 11
+    assert points[0].contributed == Decimal(10000)
+    assert points[0].balance == Decimal(10000)
+
+
+def test_yearly_balances_end_with_the_final_balance():
+    points = yearly_balances(Decimal(10000), Decimal(100), Decimal("0.07"), 10)
+    assert points[-1].contributed == Decimal(22000)
+    assert round(points[-1].balance, 2) == Decimal("36776.69")

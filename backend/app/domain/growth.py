@@ -1,5 +1,6 @@
 """Growth calculator math. Only math here: no database, web or FastAPI code."""
 
+from dataclasses import dataclass
 from decimal import Decimal
 
 
@@ -22,3 +23,24 @@ def final_balance(
     starting_money = initial * growth
     contributions = monthly * (growth - 1) / rate
     return starting_money + contributions
+
+
+@dataclass(frozen=True)
+class YearPoint:
+    """One point on the growth chart."""
+
+    year: int
+    contributed: Decimal
+    balance: Decimal
+
+
+def yearly_balances(
+    initial: Decimal, monthly: Decimal, annual_rate: Decimal, years: int
+) -> list[YearPoint]:
+    """Return one point per year, starting at year 0."""
+    points = []
+    for year in range(years + 1):
+        contributed = initial + monthly * year * 12
+        balance = final_balance(initial, monthly, annual_rate, year)
+        points.append(YearPoint(year, contributed, balance))
+    return points
