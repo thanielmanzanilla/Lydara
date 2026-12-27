@@ -6,7 +6,7 @@ amounts are rounded to cents, because the functions don't round.
 
 from decimal import Decimal
 
-from app.domain.growth import final_balance, monthly_rate, yearly_balances
+from app.domain.growth import final_balance, monthly_rate, real_balance, yearly_balances
 
 
 def test_zero_return_gives_zero_rate():
@@ -79,3 +79,12 @@ def test_gains_are_the_balance_minus_contributions():
     points = yearly_balances(Decimal(10000), Decimal(100), Decimal("0.07"), 10)
     assert points[0].gains == 0
     assert round(points[-1].gains, 2) == Decimal("14776.69")
+
+
+def test_real_balance_undoes_inflation():
+    # Prices rise 10% twice: 1.10 * 1.10 = 1.21.
+    assert real_balance(Decimal(121), Decimal("0.10"), 2) == Decimal(100)
+
+
+def test_real_balance_with_no_inflation_stays_the_same():
+    assert real_balance(Decimal(500), Decimal(0), 10) == Decimal(500)

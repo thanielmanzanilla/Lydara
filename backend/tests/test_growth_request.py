@@ -30,6 +30,7 @@ def test_accepts_normal_inputs():
         ("years", 0),
         ("years", 61),
         ("annual_return", "7"),
+        ("inflation", "0.16"),
     ],
 )
 def test_rejects_inputs_outside_the_limits(field, value):
