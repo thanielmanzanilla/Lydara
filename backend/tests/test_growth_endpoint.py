@@ -26,7 +26,21 @@ def test_returns_one_row_per_year():
         "contributions": "22000.00",
         "balance": "36776.69",
         "gains": "14776.69",
+        "real_balance": "36776.69",
     }
+
+
+def test_adjusts_for_inflation():
+    """Check that real_balance is lower than the balance when prices rise.
+
+    With 2% inflation, year 0 stays the same because no time has passed.
+    """
+    response = client.post(URL, json=NORMAL | {"inflation": "0.02"})
+
+    assert response.status_code == 200
+    years = response.json()["years"]
+    assert years[0]["real_balance"] == "10000.00"
+    assert years[-1]["real_balance"] == "30169.69"
 
 
 def test_rejects_too_many_years():

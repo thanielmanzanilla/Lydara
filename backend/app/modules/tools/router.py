@@ -2,7 +2,7 @@
 
 from fastapi import APIRouter
 
-from app.domain.growth import yearly_balances
+from app.domain.growth import real_balance, yearly_balances
 from app.modules.tools.schemas import GrowthRequest, GrowthResponse, GrowthYear
 
 router = APIRouter(prefix="/api/v1/tools")
@@ -31,6 +31,9 @@ def project_growth(request: GrowthRequest) -> GrowthResponse:
             contributions=round(point.contributed, 2),
             balance=round(point.balance, 2),
             gains=round(point.gains, 2),
+            real_balance=round(
+                real_balance(point.balance, request.inflation, point.year), 2
+            ),
         )
         for point in points
     ]

@@ -13,12 +13,15 @@ class GrowthRequest(BaseModel):
         monthly_contribution: The amount added each month, in dollars.
         years: How many years the money grows.
         annual_return: The yearly return as a decimal, so 7% is 0.07.
+        inflation: The yearly rise in prices as a decimal, so 2% is 0.02. It's
+            optional, and 0 means prices don't change.
     """
 
     initial_amount: Decimal = Field(ge=0, le=10_000_000)
     monthly_contribution: Decimal = Field(ge=0, le=1_000_000)
     years: int = Field(ge=1, le=60)
     annual_return: Decimal = Field(ge=Decimal("-0.20"), le=Decimal("0.30"))
+    inflation: Decimal = Field(default=Decimal(0), ge=0, le=Decimal("0.15"))
 
 
 class GrowthYear(BaseModel):
@@ -29,12 +32,14 @@ class GrowthYear(BaseModel):
         contributions: The money put in so far.
         balance: What it's all worth.
         gains: How much of the balance is growth.
+        real_balance: What the balance would buy at today's prices.
     """
 
     year: int
     contributions: Decimal
     balance: Decimal
     gains: Decimal
+    real_balance: Decimal
 
 
 class GrowthResponse(BaseModel):
