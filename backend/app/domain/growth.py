@@ -55,6 +55,20 @@ def final_balance(
     return starting_money + contributions
 
 
+def real_balance(balance: Decimal, inflation: Decimal, years: int) -> Decimal:
+    """Work out what a future balance would buy at today's prices.
+
+    Args:
+        balance: The future balance, in dollars.
+        inflation: The yearly rise in prices as a decimal, so 2% is 0.02.
+        years: How many years in the future the balance is.
+
+    Returns:
+        The balance in today's dollars, not rounded.
+    """
+    return balance / (1 + inflation) ** years
+
+
 @dataclass(frozen=True)
 class YearPoint:
     """One point on the growth chart: where the money stands after some years.
