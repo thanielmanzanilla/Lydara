@@ -20,7 +20,7 @@ Lydara looks like a trading platform: dark, dense and clean. These rules keep ev
 Rules:
 
 1. Gold is the only accent color. Use it for the active nav link and for buttons, nothing else.
-2. Green and red mean gain and loss. Never use them for status, errors, success messages or decoration. A neutral status uses `dim` gray.
+2. Green and red mean gain and loss. Never use them for status, errors, success messages or decoration. A neutral status uses `dim` gray. Exception: the API status dot is green when connected.
 3. Do not add a color without adding a token here and in `index.css`.
 
 ## Typography

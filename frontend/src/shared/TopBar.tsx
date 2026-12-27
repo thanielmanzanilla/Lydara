@@ -1,6 +1,10 @@
+/** One link in the top bar. */
 type NavItem = {
+  /** The text people see. */
   label: string
+  /** The path the link goes to, such as "/calculator". */
   href: string
+  /** False if the page isn't built yet. The link is then grayed out. */
   enabled: boolean
 }
 
@@ -12,10 +16,18 @@ const NAV_ITEMS: NavItem[] = [
   { label: 'Watchlist', href: '/watchlist', enabled: false },
 ]
 
+/** The props for TopBar. */
 type TopBarProps = {
+  /** The path of the current page, such as "/". */
   activeHref: string
 }
 
+/**
+ * Shows the bar at the top of every page, with the app name and the links.
+ *
+ * @param props.activeHref - The path of the current page, such as "/". The link
+ *   with the same path is highlighted.
+ */
 export function TopBar({ activeHref }: TopBarProps) {
   return (
     <header className="border-b border-line bg-card">
@@ -36,6 +48,13 @@ export function TopBar({ activeHref }: TopBarProps) {
   )
 }
 
+/**
+ * Shows one link in the top bar. If the page isn't built yet, it shows gray text
+ * that can't be clicked.
+ *
+ * @param props.item - The link to show.
+ * @param props.active - True if this link is for the current page.
+ */
 function NavLink({ item, active }: { item: NavItem; active: boolean }) {
   const base = 'flex items-center border-b-2 text-xs font-medium'
 

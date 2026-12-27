@@ -1,6 +1,7 @@
 import { Card } from '../../shared/Card.tsx'
 import { ApiStatus } from './ApiStatus.tsx'
 
+/** Shows the home page: a welcome card and a card with the API status. */
 export function HomePage() {
   return (
     <div className="grid grid-cols-1 gap-3 md:grid-cols-2">

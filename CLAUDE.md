@@ -4,11 +4,13 @@ Lydara is a desktop-first web app for researching US stocks and ETFs, tracking a
 
 The design lives in `docs/architecture.md`. Read it before changing structure.
 
-Status: milestone M0 (repo setup). The backend has a health check, the frontend has a page shell, and CI runs on every pull request. No product features yet.
+Status: milestone M1 (growth calculator). The calculator math and its endpoint, `POST /api/v1/tools/growth-projection`, are written and tested, but there's no calculator page yet. The backend also has a health check, the frontend has a page shell, and CI runs on every pull request.
 
 ## Folders
 
 - `backend/app/`: FastAPI app. `main.py` (app and `/api/v1/health`), `config.py` (settings), `database.py` (database check).
+- `backend/app/domain/`: financial math. `growth.py` is the growth calculator math.
+- `backend/app/modules/tools/`: the calculator tools. `schemas.py` has the growth calculator's input and output models, and `router.py` has its endpoint.
 - `backend/tests/`: pytest tests.
 - `backend/scripts/`: helper scripts, such as `check_db.py`.
 - `frontend/src/app/`: the root `App` component.
@@ -18,7 +20,7 @@ Status: milestone M0 (repo setup). The backend has a health check, the frontend 
 - `.github/workflows/ci.yml`: the checks that run in CI.
 - `compose.yaml`: local containers `db`, `api` and `web`.
 
-Section 15 of `docs/architecture.md` shows the planned layout. Folders such as `backend/app/domain/` and `infra/` don't exist yet.
+Section 15 of `docs/architecture.md` shows the planned layout. Some of its folders, such as `backend/app/db/` and `infra/`, don't exist yet.
 
 ## Commands
 
@@ -53,6 +55,7 @@ First-time setup: copy `.env.example` to `.env` in the repo root and set the sam
 2. Keep each change small enough to review in one sitting. Open one pull request per logical step.
 3. End every change with a summary: what changed, why, and how to verify it by hand.
 4. The developer is learning. Explain any concept they may not know yet in two or three sentences, with a link to official documentation.
+5. Every new function, class and component gets a docstring that says what it does, its parameters and what it returns.
 
 ## Hard rules
 
