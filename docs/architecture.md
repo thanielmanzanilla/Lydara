@@ -140,7 +140,7 @@ Python and FastAPI on the backend, React and TypeScript on the frontend, Postgre
 |---|---|---|---|
 | Backend language | Python 3.12+ | Your strongest language, and the best ecosystem for finance math | Node.js |
 | Web framework | FastAPI with Pydantic v2 | Validation and OpenAPI docs generated from type hints | Django: more built in than needed; Flask: no built-in validation |
-| Database access | SQLAlchemy 2.0, synchronous, with psycopg 3 | Synchronous code is easier to read and debug. FastAPI runs it in a thread pool, which is plenty at this scale. | Async SQLAlchemy: more complexity for no gain here |
+| Database access | SQLAlchemy 2.1, synchronous, with psycopg 3 | Synchronous code is easier to read and debug. FastAPI runs it in a thread pool, which is plenty at this scale. | Async SQLAlchemy: more complexity for no gain here |
 | Migrations | Alembic | The standard partner for SQLAlchemy | Hand-written SQL scripts |
 | HTTP client | httpx with timeouts | Clean API, easy to mock in tests | requests |
 | Python tooling | uv for packages, ruff for lint and format, mypy for types | Fast, one lockfile, few tools | pip and poetry; black and flake8 |
@@ -151,8 +151,9 @@ Python and FastAPI on the backend, React and TypeScript on the frontend, Postgre
 | Charts | Recharts | Simple React charts, enough for lines, bars and donuts | D3: powerful but slow to learn; Chart.js |
 | Styling | Tailwind CSS | Consistent spacing and colours without writing CSS files | CSS modules; a component kit like MUI |
 | API client | openapi-typescript and openapi-fetch | Types generated from the backend contract, so drift fails the build | Hand-written fetch calls |
+| Frontend lint | Oxlint | Much faster than ESLint | ESLint: more rules and plugins, but slower |
 | Frontend tests | Vitest, Testing Library | Fast and Vite-native | Jest |
-| Database | PostgreSQL 16 | Strong types, exact `NUMERIC`, reliable constraints | SQLite: weaker types; MySQL |
+| Database | PostgreSQL 17 | Strong types, exact `NUMERIC`, reliable constraints | SQLite: weaker types; MySQL |
 | Server process | Uvicorn, 2 workers | Enough for one user, fits 1 GB of memory | Gunicorn plus Uvicorn workers |
 | Containers | Docker, Docker Compose | Same setup on your laptop and on AWS | Running directly on the server |
 | Infrastructure as code | Terraform | Most widely used, and the plan step shows what will change | AWS CDK, CloudFormation |
@@ -249,7 +250,7 @@ Every financial number in Lydara comes from one of the formulas below, implement
 
 The user enters an annual return r. It is converted to an equivalent monthly rate, so that with no contributions the balance grows exactly r per year:
 
-```
+```math
 i = (1 + r)^{1/12} - 1
 ```
 
@@ -257,13 +258,13 @@ Why not r divided by 12: 7% / 12 compounded monthly actually yields 7.23% a year
 
 With initial amount P, monthly contribution C added at the end of each month, after n months:
 
-```
+```math
 B_n = P(1+i)^n + C \, \frac{(1+i)^n - 1}{i} \qquad (B_n = P + Cn \text{ when } i = 0)
 ```
 
 Contributions are K = P + C × n, and gains are B − K. With inflation π, the balance in today's dollars is:
 
-```
+```math
 B_n^{\text{real}} = \frac{B_n}{(1 + \pi)^{n/12}}
 ```
 
@@ -283,13 +284,13 @@ Valuation at the latest price: market value MV = Q × price, unrealized gain U =
 
 The weight of position j is its market value over the total:
 
-```
+```math
 w_j = \frac{MV_j}{\sum_k MV_k}
 ```
 
 Sector weights add up the weights of positions in each sector. For target weights w\*, with total T (the sum of market values):
 
-```
+```math
 \Delta_j = w_j^{*} \, T - MV_j \qquad \text{shares}_j = \Delta_j / \text{price}_j
 ```
 
@@ -334,7 +335,7 @@ The `method` names a formula version, so if a formula ever changes, old and new 
 
 ## 8. Database design
 
-Six tables in PostgreSQL 16. Transactions are the only record of what you own. Prices and filing facts are a cache with their source attached, so any of them can be deleted and fetched again.
+Six tables in PostgreSQL 17. Transactions are the only record of what you own. Prices and filing facts are a cache with their source attached, so any of them can be deleted and fetched again.
 
 ```mermaid
 erDiagram
@@ -633,7 +634,7 @@ The best protection is data you never have: Lydara stores tickers, quantities an
 
 - The EC2 security group allows port 80 only from CloudFront's managed origin-facing prefix list. Port 22 is closed; you connect with SSM Session Manager.
 - CloudFront adds a secret `X-Origin-Verify` header. Middleware rejects any API request without it, so the server cannot be used directly even if someone finds its address.
-- Postgres listens only on the internal Docker network, never on a host port.
+- In development, Postgres is open to `127.0.0.1` only, so nothing outside your laptop can reach it. On AWS, it listens only on the internal Docker network, never on a host port.
 - IMDSv2 required on the instance; EBS volume and S3 buckets encrypted; all S3 public access blocked; the frontend bucket reachable only through CloudFront (Origin Access Control).
 - CloudFront redirects HTTP to HTTPS and adds security headers: HSTS, a content security policy, `X-Content-Type-Options`, frame denial.
 - Pydantic validates every input. A per-IP rate limit (60 requests a minute) protects the demo.
@@ -803,7 +804,7 @@ lydara/
 ├── ops/                         # deploy.sh, backup.sh, reset_demo.sh, systemd units
 ├── docs/                        # architecture.md, adr/, runbooks/
 ├── .github/workflows/           # ci.yml, deploy.yml
-├── docker-compose.yml           # local: api, db, frontend dev server
+├── compose.yaml                 # local: api, db, frontend dev server
 ├── Makefile                     # dev, test, lint, migrate, seed, fmt
 ├── CLAUDE.md                    # short rules for Claude Code
 └── README.md
@@ -882,7 +883,7 @@ The biggest risk is not technical: it is scope creep stalling the project before
 | SEC concept names vary by company | Medium (M7) | Mapping file with fallbacks; "not available" instead of guesses |
 | 1 GiB instance runs out of memory | Low | Swap file, 2 workers, resize to t4g.small (an ADR) |
 | Wrong financial number shown | High | Pure domain, hand-checked golden tests, provenance on every value |
-| Frontend learning curve slows M1 | Medium | Keep M1's page simple; finish your NEO tracker's React basics first if needed |
+| Frontend learning curve slows M1 | Medium | Keep M1's page simple; learn React basics first if needed |
 
 ### 17.2 Open questions
 
