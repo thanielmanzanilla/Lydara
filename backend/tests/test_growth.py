@@ -73,3 +73,9 @@ def test_yearly_balances_end_with_the_final_balance():
     # 10,000 at the start, plus 100 a month for 120 months.
     assert points[-1].contributed == Decimal(22000)
     assert round(points[-1].balance, 2) == Decimal("36776.69")
+
+
+def test_gains_are_the_balance_minus_contributions():
+    points = yearly_balances(Decimal(10000), Decimal(100), Decimal("0.07"), 10)
+    assert points[0].gains == 0
+    assert round(points[-1].gains, 2) == Decimal("14776.69")

@@ -70,6 +70,16 @@ class YearPoint:
     contributed: Decimal
     balance: Decimal
 
+    @property
+    def gains(self) -> Decimal:
+        """Work out how much of the balance is growth.
+
+        Returns:
+            The balance minus the money put in, in dollars. It's negative
+            if money was lost.
+        """
+        return self.balance - self.contributed
+
 
 def yearly_balances(
     initial: Decimal, monthly: Decimal, annual_rate: Decimal, years: int
