@@ -17,11 +17,12 @@ class GrowthRequest(BaseModel):
             optional, and 0 means prices don't change.
     """
 
-    initial_amount: Decimal = Field(ge=0, le=10_000_000)
-    monthly_contribution: Decimal = Field(ge=0, le=1_000_000)
-    years: int = Field(ge=1, le=60)
-    annual_return: Decimal = Field(ge=Decimal("-0.20"), le=Decimal("0.30"))
-    inflation: Decimal = Field(default=Decimal(0), ge=0, le=Decimal("0.15"))
+    initial_amount: Decimal = Field(ge=0, le=1_000_000_000_000)
+    monthly_contribution: Decimal = Field(ge=0, le=1_000_000_000_000)
+    years: int = Field(ge=1, le=200)
+    # These two are decimals, so 10 means 1,000%.
+    annual_return: Decimal = Field(ge=Decimal("-0.99"), le=10)
+    inflation: Decimal = Field(default=Decimal(0), ge=0, le=10)
 
 
 class GrowthYear(BaseModel):

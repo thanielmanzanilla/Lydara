@@ -1,5 +1,7 @@
 """The web addresses for the calculator tools."""
 
+from decimal import localcontext
+
 from fastapi import APIRouter
 
 from app.domain.growth import real_balance, yearly_balances
@@ -18,23 +20,27 @@ def project_growth(request: GrowthRequest) -> GrowthResponse:
     Returns:
         One row per year, rounded to the cent.
     """
-    points = yearly_balances(
-        request.initial_amount,
-        request.monthly_contribution,
-        request.annual_return,
-        request.years,
-    )
-
-    rows = [
-        GrowthYear(
-            year=point.year,
-            contributions=round(point.contributed, 2),
-            balance=round(point.balance, 2),
-            gains=round(point.gains, 2),
-            real_balance=round(
-                real_balance(point.balance, request.inflation, point.year), 2
-            ),
+    # The largest allowed inputs give results over 220 digits long, and rounding
+    # fails if Decimal keeps fewer digits than that.
+    with localcontext(prec=300):
+        points = yearly_balances(
+            request.initial_amount,
+            request.monthly_contribution,
+            request.annual_return,
+            request.years,
         )
-        for point in points
-    ]
+
+        rows = [
+            GrowthYear(
+                year=point.year,
+                contributions=round(point.contributed, 2),
+                balance=round(point.balance, 2),
+                gains=round(point.gains, 2),
+                real_balance=round(
+                    real_balance(point.balance, request.inflation, point.year), 2
+                ),
+            )
+            for point in points
+        ]
+
     return GrowthResponse(years=rows)

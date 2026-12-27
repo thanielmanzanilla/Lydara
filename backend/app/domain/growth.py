@@ -22,6 +22,35 @@ def monthly_rate(annual_rate: Decimal) -> Decimal:
     return (1 + annual_rate) ** (Decimal(1) / Decimal(12)) - 1
 
 
+def balance_after(
+    initial: Decimal, monthly: Decimal, rate: Decimal, months: int
+) -> Decimal:
+    """Work out how much money there is after some months.
+
+    Args:
+        initial: The starting amount, in dollars.
+        monthly: The amount added at the end of each month, in dollars.
+        rate: The monthly return as a decimal, from monthly_rate.
+        months: How many months the money grows.
+
+    Returns:
+        The balance in dollars, not rounded.
+
+    Raises:
+        decimal.InvalidOperation: If rate is exactly -1 and months is 0.
+    """
+    # The formula below divides by the rate, so a 0% return needs its own case.
+    if rate == 0:
+        return initial + monthly * months
+
+    # This is the formula in docs/architecture.md, section 7.1. growth is how much
+    # $1 turns into after all the months.
+    growth = (1 + rate) ** months
+    starting_money = initial * growth
+    contributions = monthly * (growth - 1) / rate
+    return starting_money + contributions
+
+
 def final_balance(
     initial: Decimal, monthly: Decimal, annual_rate: Decimal, years: int
 ) -> Decimal:
@@ -41,18 +70,7 @@ def final_balance(
             100% a year (below -1) never works, and exactly -1 fails if years is 0.
     """
     rate = monthly_rate(annual_rate)
-    months = years * 12
-
-    # The formula below divides by the rate, so a 0% return needs its own case.
-    if rate == 0:
-        return initial + monthly * months
-
-    # This is the formula in docs/architecture.md, section 7.1. growth is how much
-    # $1 turns into after all the months.
-    growth = (1 + rate) ** months
-    starting_money = initial * growth
-    contributions = monthly * (growth - 1) / rate
-    return starting_money + contributions
+    return balance_after(initial, monthly, rate, years * 12)
 
 
 def real_balance(balance: Decimal, inflation: Decimal, years: int) -> Decimal:
@@ -114,9 +132,12 @@ def yearly_balances(
         decimal.InvalidOperation: If annual_rate is -1 or below, which means
             losing 100% or more in a year.
     """
+    # Worked out once, because it's the slowest step and it's the same every year.
+    rate = monthly_rate(annual_rate)
+
     points = []
     for year in range(years + 1):
         contributed = initial + monthly * year * 12
-        balance = final_balance(initial, monthly, annual_rate, year)
+        balance = balance_after(initial, monthly, rate, year * 12)
         points.append(YearPoint(year, contributed, balance))
     return points

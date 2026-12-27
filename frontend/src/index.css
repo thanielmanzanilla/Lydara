@@ -32,4 +32,10 @@
     /* Every digit has the same width, so numbers line up in columns. */
     font-variant-numeric: tabular-nums;
   }
+
+  /* Shows keyboard users where they are. The browser's own outline is too dark here. */
+  :focus-visible {
+    outline: 2px solid var(--color-fg);
+    outline-offset: 2px;
+  }
 }
