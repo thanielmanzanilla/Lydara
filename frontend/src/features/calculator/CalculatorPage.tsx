@@ -1,6 +1,10 @@
 import { useState } from 'react'
 import { Card } from '../../shared/Card.tsx'
+import { GrowthResults } from './GrowthResults.tsx'
+import { LIMITS } from './inputs.ts'
+import type { CalculatorInputs } from './inputs.ts'
 import { NumberField } from './NumberField.tsx'
+import { useGrowthProjection } from './useGrowthProjection.ts'
 
 /** Shown when the annual return is above 15%. */
 const HIGH_RETURN_NOTE =
@@ -12,12 +16,24 @@ const HIGH_RETURN_NOTE =
  */
 export function CalculatorPage() {
   // Kept as text, because a box can be empty while someone is typing.
-  // Returns and inflation are in percent, so 7% is '7'.
-  const [startingAmount, setStartingAmount] = useState('10000')
-  const [monthlyAmount, setMonthlyAmount] = useState('100')
-  const [years, setYears] = useState('10')
-  const [annualReturn, setAnnualReturn] = useState('7')
-  const [inflation, setInflation] = useState('2')
+  const [inputs, setInputs] = useState<CalculatorInputs>({
+    startingAmount: '10000',
+    monthlyAmount: '100',
+    years: '10',
+    annualReturn: '7',
+    inflation: '2',
+  })
+  const { years, inputsAllowed, failed } = useGrowthProjection(inputs)
+
+  /**
+   * Saves a new value for one input and keeps the other four.
+   *
+   * @param name - Which input changed, such as "years".
+   * @param value - The new text.
+   */
+  function changeInput(name: keyof CalculatorInputs, value: string) {
+    setInputs({ ...inputs, [name]: value })
+  }
 
   return (
     <div className="grid grid-cols-1 items-start gap-3 md:grid-cols-[22rem_minmax(0,1fr)]">
@@ -25,57 +41,57 @@ export function CalculatorPage() {
         <div className="flex flex-col gap-4">
           <NumberField
             label="Starting amount"
-            value={startingAmount}
-            onChange={setStartingAmount}
-            min={0}
-            max={1_000_000_000_000}
+            value={inputs.startingAmount}
+            onChange={(value) => changeInput('startingAmount', value)}
+            min={LIMITS.startingAmount.min}
+            max={LIMITS.startingAmount.max}
             sliderMin={0}
-            sliderMax={100_000}
-            step={1000}
+            sliderMax={1_000_000}
+            step={5000}
             prefix="$"
           />
           <NumberField
             label="Added each month"
-            value={monthlyAmount}
-            onChange={setMonthlyAmount}
-            min={0}
-            max={1_000_000_000_000}
+            value={inputs.monthlyAmount}
+            onChange={(value) => changeInput('monthlyAmount', value)}
+            min={LIMITS.monthlyAmount.min}
+            max={LIMITS.monthlyAmount.max}
             sliderMin={0}
-            sliderMax={2000}
+            sliderMax={5000}
             step={50}
             prefix="$"
           />
           <NumberField
             label="Years"
-            value={years}
-            onChange={setYears}
-            min={1}
-            max={200}
+            value={inputs.years}
+            onChange={(value) => changeInput('years', value)}
+            min={LIMITS.years.min}
+            max={LIMITS.years.max}
             sliderMin={1}
-            sliderMax={60}
+            sliderMax={100}
             step={1}
             wholeNumber
           />
           <NumberField
             label="Annual return"
-            value={annualReturn}
-            onChange={setAnnualReturn}
-            min={-99}
-            max={1000}
-            sliderMin={-5}
-            sliderMax={15}
+            value={inputs.annualReturn}
+            onChange={(value) => changeInput('annualReturn', value)}
+            min={LIMITS.annualReturn.min}
+            max={LIMITS.annualReturn.max}
+            sliderMin={-10}
+            sliderMax={40}
             step={0.5}
             suffix="%"
-            note={Number(annualReturn) > 15 ? HIGH_RETURN_NOTE : ''}
+            note={Number(inputs.annualReturn) > 15 ? HIGH_RETURN_NOTE : ''}
           />
           <NumberField
             label="Inflation"
-            value={inflation}
-            onChange={setInflation}
-            min={0}
-            max={1000}
+            value={inputs.inflation}
+            onChange={(value) => changeInput('inflation', value)}
+            min={LIMITS.inflation.min}
+            max={LIMITS.inflation.max}
             sliderMin={0}
-            sliderMax={10}
+            sliderMax={20}
             step={0.5}
             suffix="%"
           />
@@ -83,7 +99,18 @@ export function CalculatorPage() {
       </Card>
 
       <Card title="Results">
-        <p className="text-muted">Results will appear here</p>
+        {/* aria-live makes screen readers read out the parts that change. */}
+        <div aria-live="polite">
+          {!inputsAllowed ? (
+            <p className="text-muted">Fix the inputs to see the results.</p>
+          ) : failed ? (
+            <p>Can't reach the server. Try again in a moment.</p>
+          ) : years ? (
+            <GrowthResults years={years} />
+          ) : (
+            <p className="text-muted">Working out the results...</p>
+          )}
+        </div>
       </Card>
     </div>
   )

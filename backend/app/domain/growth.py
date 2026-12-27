@@ -93,12 +93,15 @@ class YearPoint:
 
     Attributes:
         year: How many years have passed. 0 is the start.
-        contributed: The money put in so far, in dollars. It includes the
-            starting amount.
+        added: The monthly contributions so far, in dollars. It doesn't include
+            the starting amount.
+        contributed: The money put in so far, in dollars. This is the starting
+            amount plus added.
         balance: What the money has grown to, in dollars, not rounded.
     """
 
     year: int
+    added: Decimal
     contributed: Decimal
     balance: Decimal
 
@@ -137,7 +140,8 @@ def yearly_balances(
 
     points = []
     for year in range(years + 1):
-        contributed = initial + monthly * year * 12
+        added = monthly * year * 12
+        contributed = initial + added
         balance = balance_after(initial, monthly, rate, year * 12)
-        points.append(YearPoint(year, contributed, balance))
+        points.append(YearPoint(year, added, contributed, balance))
     return points

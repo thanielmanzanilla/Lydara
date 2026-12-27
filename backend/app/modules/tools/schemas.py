@@ -17,6 +17,8 @@ class GrowthRequest(BaseModel):
             optional, and 0 means prices don't change.
     """
 
+    # These limits must match the ones in
+    # frontend/src/features/calculator/inputs.ts.
     initial_amount: Decimal = Field(ge=0, le=1_000_000_000_000)
     monthly_contribution: Decimal = Field(ge=0, le=1_000_000_000_000)
     years: int = Field(ge=1, le=200)
@@ -30,13 +32,15 @@ class GrowthYear(BaseModel):
 
     Attributes:
         year: The year number, starting at 0.
-        contributions: The money put in so far.
+        added: The monthly contributions so far, without the starting amount.
+        contributions: The money put in so far: the starting amount plus added.
         balance: What it's all worth.
         gains: How much of the balance is growth.
         real_balance: What the balance would buy at today's prices.
     """
 
     year: int
+    added: Decimal
     contributions: Decimal
     balance: Decimal
     gains: Decimal

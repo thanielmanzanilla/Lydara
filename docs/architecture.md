@@ -55,7 +55,7 @@ Each feature has testable acceptance criteria. The worked numbers below become a
 **FR-1 Growth calculator (M1)**
 
 - Inputs: initial amount ($0 to $1,000,000,000,000), monthly contribution ($0 to $1,000,000,000,000), years (1 to 200), assumed annual return (-99% to 1,000%), optional inflation (0% to 1,000%), optional uncertainty spread (0 to 10 percentage points).
-- Outputs: a yearly series of total contributions, gains, nominal balance and inflation-adjusted balance. With a spread above zero, also low and high scenario lines.
+- Outputs: a yearly series of monthly contributions so far, total contributions (with the initial amount), gains, nominal balance and inflation-adjusted balance. With a spread above zero, also low and high scenario lines.
 - The page shows the formula, every assumption, and a notice that projections are hypothetical and not guaranteed.
 - The page doesn't list the limits. It shows a short message when a value is past one. Above a 15% annual return, it notes that this is higher than the long-run average for US stocks, about 10% a year. The note doesn't block anything.
 - Acceptance: $10,000 initial, $0 monthly, 7% for 10 years gives **$19,671.51**. $0 initial, $100 monthly, 0% for 10 years gives **$12,000.00** with $0.00 gains.
@@ -506,7 +506,7 @@ Response (one year shown; the real response has one row per year):
 {
   "assumptions": {"monthly_rate": "0.005654", "contribution_timing": "end_of_month", "method": "growth_projection_v1"},
   "years": [
-    {"year": 1, "contributions": "12400.00", "balance": "13176.06", "gains": "776.06", "real_balance": "12917.71", "low_balance": "12843.69", "high_balance": "13508.11"}
+    {"year": 1, "added": "2400.00", "contributions": "12400.00", "balance": "13176.06", "gains": "776.06", "real_balance": "12917.71", "low_balance": "12843.69", "high_balance": "13508.11"}
   ],
   "disclaimer": "Hypothetical projection. Returns are not guaranteed.",
   "meta": {"mode": "demo", "generated_at": "2026-11-09T21:00:00Z", "sources": [], "stale": false}

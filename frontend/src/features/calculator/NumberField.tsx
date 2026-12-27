@@ -1,4 +1,5 @@
 import { useId } from 'react'
+import { getMessage } from './inputs.ts'
 
 /** The props for NumberField. */
 type NumberFieldProps = {
@@ -100,36 +101,4 @@ export function NumberField({
       </p>
     </div>
   )
-}
-
-/**
- * Works out what to tell someone about the value they typed.
- *
- * @param value - The text in the number box.
- * @param min - The lowest value allowed.
- * @param max - The highest value allowed.
- * @param wholeNumber - True if only whole numbers are allowed.
- * @returns A short message, or empty text if the value is fine.
- */
-function getMessage(
-  value: string,
-  min: number,
-  max: number,
-  wholeNumber: boolean,
-): string {
-  if (value === '') {
-    return 'Enter a number.'
-  }
-
-  const number = Number(value)
-  if (number < min) {
-    return 'This number is too low.'
-  }
-  if (number > max) {
-    return 'This number is too high.'
-  }
-  if (wholeNumber && !Number.isInteger(number)) {
-    return 'Enter a whole number.'
-  }
-  return ''
 }

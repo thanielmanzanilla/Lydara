@@ -33,6 +33,7 @@ def project_growth(request: GrowthRequest) -> GrowthResponse:
         rows = [
             GrowthYear(
                 year=point.year,
+                added=round(point.added, 2),
                 contributions=round(point.contributed, 2),
                 balance=round(point.balance, 2),
                 gains=round(point.gains, 2),

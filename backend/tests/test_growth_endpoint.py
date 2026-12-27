@@ -23,6 +23,7 @@ def test_returns_one_row_per_year():
     assert len(years) == 11
     assert years[-1] == {
         "year": 10,
+        "added": "12000.00",
         "contributions": "22000.00",
         "balance": "36776.69",
         "gains": "14776.69",
