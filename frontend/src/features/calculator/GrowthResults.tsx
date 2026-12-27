@@ -8,7 +8,8 @@ type GrowthResultsProps = {
 }
 
 /**
- * Shows the final balance in big text, and the amounts behind it.
+ * Shows the final balance in big text, the amounts behind it, and what the
+ * calculator assumes.
  *
  * @param props.years - One row per year from the API, starting at year 0.
  */
@@ -31,10 +32,15 @@ export function GrowthResults({ years }: GrowthResultsProps) {
       <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {/* At year 0, the money put in is just the starting amount. */}
         <Amount label="Starting amount" value={first.contributions} />
-        <Amount label="Added each month (total)" value={last.added} />
+        <Amount label="Total added" value={last.added} />
         <Amount label="Growth" value={last.gains} isLoss={lostMoney} />
         <Amount label="In today's dollars" value={last.real_balance} />
       </dl>
+
+      <p className="text-xs text-muted">
+        Assumes the same return every year, with money added at the end of each month.
+        Taxes and fees aren't included. Real returns aren't guaranteed.
+      </p>
     </div>
   )
 }

@@ -57,6 +57,7 @@ Each feature has testable acceptance criteria. The worked numbers below become a
 - Inputs: initial amount ($0 to $1,000,000,000,000), monthly contribution ($0 to $1,000,000,000,000), years (1 to 200), assumed annual return (-99% to 1,000%), optional inflation (0% to 1,000%), optional uncertainty spread (0 to 10 percentage points).
 - Outputs: a yearly series of monthly contributions so far, total contributions (with the initial amount), gains, nominal balance and inflation-adjusted balance. With a spread above zero, also low and high scenario lines.
 - The page shows the formula, every assumption, and a notice that projections are hypothetical and not guaranteed.
+- The page shows milestones, found by comparing the yearly series: the first year the balance reaches each of the last four round amounts it gets to ($10k, $25k, $50k, $100k and so on), and the first year gains are more than total contributions. If $1M is reached but isn't one of the four, it replaces the smallest.
 - The page doesn't list the limits. It shows a short message when a value is past one. Above a 15% annual return, it notes that this is higher than the long-run average for US stocks, about 10% a year. The note doesn't block anything.
 - Acceptance: $10,000 initial, $0 monthly, 7% for 10 years gives **$19,671.51**. $0 initial, $100 monthly, 0% for 10 years gives **$12,000.00** with $0.00 gains.
 
@@ -553,7 +554,7 @@ A React single-page app organized by feature, where the backend is the only plac
 ### 10.3 Rules
 
 - **Server data lives in TanStack Query only.** No copying API data into other state. Local UI state (an open dialog, a slider value) uses React state.
-- **No financial math in the browser.** The simulator and calculator send inputs to the API, debounced 300 ms while the user drags a slider. The frontend only formats numbers.
+- **No financial math in the browser.** The simulator and calculator send inputs to the API while the user drags a slider: the newest values at most every 50 ms, and always the final ones. This makes the results move with the slider, so people see right away what each input does. Waiting 300 ms for the slider to stop hid that. The page sends one request at a time and lets it finish. If the values changed meanwhile, it sends only the newest ones next and skips the rest. This keeps the load on the server small, keeps the results moving when the server is slow, and means an older answer never replaces a newer one. If a request fails, the page tries the newest values once more, and shows an error only if that fails too. The frontend only formats numbers.
 - **Decimals arrive as strings.** Format them for display directly; convert to `Number` only to feed a chart, never to compute.
 - **Every number shows where it came from.** A shared `SourceTag` component renders "Finnhub · as of Nov 9, 4:00 PM ET" and a stale badge when `meta.stale` is true.
 - **Every chart has a "Show data" toggle** that swaps it for a plain table, for accessibility and for checking.

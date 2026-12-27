@@ -29,11 +29,14 @@ type GrowthResponse = {
  * Asks the backend to work out how the money grows.
  *
  * @param inputs - The calculator's inputs. They must all be allowed.
+ * @param signal - Cancels the request when it's no longer needed.
  * @returns One row per year, starting at year 0. It throws an error if the
- *   backend can't be reached or doesn't give a normal answer.
+ *   request is cancelled, or if the backend can't be reached or doesn't give a
+ *   normal answer.
  */
 export async function fetchGrowthProjection(
   inputs: CalculatorInputs,
+  signal: AbortSignal,
 ): Promise<GrowthYear[]> {
   const response = await fetch('/api/v1/tools/growth-projection', {
     method: 'POST',
@@ -45,8 +48,9 @@ export async function fetchGrowthProjection(
       annual_return: percentToDecimal(inputs.annualReturn),
       inflation: percentToDecimal(inputs.inflation),
     }),
-    // Give up after 5 seconds, so a stuck server doesn't leave old numbers up.
-    signal: AbortSignal.timeout(5000),
+    // Stop when the request is cancelled, or after 5 seconds, so a stuck server
+    // doesn't leave old numbers up.
+    signal: AbortSignal.any([signal, AbortSignal.timeout(5000)]),
   })
 
   // fetch doesn't fail on error codes such as 502, so check response.ok.

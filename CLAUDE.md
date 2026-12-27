@@ -4,7 +4,7 @@ Lydara is a desktop-first web app for researching US stocks and ETFs, tracking a
 
 The design lives in `docs/architecture.md`. Read it before changing structure.
 
-Status: milestone M1 (growth calculator). The calculator math and its endpoint, `POST /api/v1/tools/growth-projection`, are written and tested. The calculator page at `/calculator` has its inputs, calls the endpoint and shows the results, but it has no chart or table yet. The backend also has a health check, the frontend has a home page, and CI runs on every pull request.
+Status: milestone M1 (growth calculator). The calculator math and its endpoint, `POST /api/v1/tools/growth-projection`, are written and tested. The calculator page at `/calculator` has its inputs, calls the endpoint and shows the results, milestones, a chart and a year-by-year table. The backend also has a health check, the frontend has a home page, and CI runs on every pull request.
 
 ## Folders
 

@@ -25,3 +25,28 @@ export function formatMoney(amount: string): string {
 
   return dollars.format(amount as Intl.StringNumericLiteral)
 }
+
+/** Shortens an amount, such as "$10K" or "$1.5M". */
+const shortDollars = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+  notation: 'compact',
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 2,
+})
+
+/**
+ * Turns a number into a short label for the side of a chart. It's rounded, so
+ * use formatMoney to show an exact amount.
+ *
+ * @param amount - The amount in dollars. It must be 0 or more.
+ * @returns Text such as "$10k" or "$1.5M", or "$2.5e+20" for a quadrillion or more.
+ */
+export function formatShortMoney(amount: number): string {
+  if (amount >= SHORT_FORM_START) {
+    // Keep 3 digits, but drop zeros at the end: 2.5e+20, not 2.50e+20.
+    return `$${Number(amount.toPrecision(3)).toExponential()}`
+  }
+
+  return shortDollars.format(amount).replace('K', 'k')
+}
