@@ -4,7 +4,7 @@ Lydara is a desktop-first web app for researching US stocks and ETFs, tracking a
 
 The design lives in `docs/architecture.md`. Read it before changing structure.
 
-Status: milestone M1 (growth calculator). The calculator math and its endpoint, `POST /api/v1/tools/growth-projection`, are written and tested, but there's no calculator page yet. The backend also has a health check, the frontend has a page shell, and CI runs on every pull request.
+Status: milestone M1 (growth calculator). The calculator math and its endpoint, `POST /api/v1/tools/growth-projection`, are written and tested. The calculator page at `/calculator` has its inputs, but it doesn't call the API or show results yet. The backend also has a health check, the frontend has a home page, and CI runs on every pull request.
 
 ## Folders
 
@@ -13,8 +13,8 @@ Status: milestone M1 (growth calculator). The calculator math and its endpoint, 
 - `backend/app/modules/tools/`: the calculator tools. `schemas.py` has the growth calculator's input and output models, and `router.py` has its endpoint.
 - `backend/tests/`: pytest tests.
 - `backend/scripts/`: helper scripts, such as `check_db.py`.
-- `frontend/src/app/`: the root `App` component.
-- `frontend/src/features/<feature>/`: pages and components for one feature. Only `home/` so far.
+- `frontend/src/app/`: the root `App` component, which has the routes (which address shows which page), and the "Page not found" page.
+- `frontend/src/features/<feature>/`: pages and components for one feature. So far: `home/` and `calculator/`.
 - `frontend/src/shared/`: components used by several features.
 - `docs/`: `architecture.md`, `design.md` (UI rules and colors) and `adr/` (decision records).
 - `.github/workflows/ci.yml`: the checks that run in CI.

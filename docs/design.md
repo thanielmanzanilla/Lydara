@@ -12,14 +12,14 @@ Lydara looks like a trading platform: dark, dense and clean. These rules keep ev
 | `fg`         | `#e4e6ea` | `text-fg`                | Primary text and numbers                      |
 | `muted`      | `#8b919b` | `text-muted`             | Secondary text, labels, card titles           |
 | `dim`        | `#565c66` | `text-dim`, `bg-dim`     | Disabled items, footer, neutral status dots   |
-| `gold`       | `#d4a64a` | `text-gold`, `bg-gold`   | The only accent: active nav link, buttons     |
+| `gold`       | `#d4a64a` | `text-gold`, `bg-gold`   | The only accent: active nav link, buttons, sliders |
 | `gold-hover` | `#e2b95f` | `hover:bg-gold-hover`    | Hover state of gold buttons                   |
 | `gain`       | `#22c55e` | `text-gain`              | Positive changes only                         |
 | `loss`       | `#ef4444` | `text-loss`              | Negative changes only                         |
 
 Rules:
 
-1. Gold is the only accent color. Use it for the active nav link and for buttons, nothing else.
+1. Gold is the only accent color. Use it for the active nav link, buttons and sliders, nothing else.
 2. Green and red mean gain and loss. Never use them for status, errors, success messages or decoration. A neutral status uses `dim` gray. Exception: the API status dot is green when connected.
 3. Do not add a color without adding a token here and in `index.css`.
 
