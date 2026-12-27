@@ -26,11 +26,13 @@ def test_accepts_normal_inputs():
     ("field", "value"),
     [
         ("initial_amount", "-1"),
-        ("monthly_contribution", "1000001"),
+        ("initial_amount", "1000000000001"),
+        ("monthly_contribution", "1000000000001"),
         ("years", 0),
-        ("years", 61),
-        ("annual_return", "7"),
-        ("inflation", "0.16"),
+        ("years", 201),
+        ("annual_return", "-1"),
+        ("annual_return", "10.01"),
+        ("inflation", "10.01"),
     ],
 )
 def test_rejects_inputs_outside_the_limits(field, value):

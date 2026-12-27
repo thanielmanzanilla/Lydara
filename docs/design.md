@@ -10,16 +10,16 @@ Lydara looks like a trading platform: dark, dense and clean. These rules keep ev
 | `card`       | `#121418` | `bg-card`                | Cards and the top bar (slightly lighter)      |
 | `line`       | `#23262d` | `border-line`            | All borders and dividers (thin gray)          |
 | `fg`         | `#e4e6ea` | `text-fg`                | Primary text and numbers                      |
-| `muted`      | `#8b919b` | `text-muted`             | Secondary text, labels, card titles           |
-| `dim`        | `#565c66` | `text-dim`, `bg-dim`     | Disabled items, footer, neutral status dots   |
-| `gold`       | `#d4a64a` | `text-gold`, `bg-gold`   | The only accent: active nav link, buttons     |
+| `muted`      | `#8b919b` | `text-muted`             | Secondary text, labels, card titles, footer   |
+| `dim`        | `#565c66` | `text-dim`, `bg-dim`     | Disabled items, neutral status dots           |
+| `gold`       | `#d4a64a` | `text-gold`, `bg-gold`   | The only accent: active nav link, buttons, sliders, main result and its chart line |
 | `gold-hover` | `#e2b95f` | `hover:bg-gold-hover`    | Hover state of gold buttons                   |
 | `gain`       | `#22c55e` | `text-gain`              | Positive changes only                         |
 | `loss`       | `#ef4444` | `text-loss`              | Negative changes only                         |
 
 Rules:
 
-1. Gold is the only accent color. Use it for the active nav link and for buttons, nothing else.
+1. Gold is the only accent color. Use it for the active nav link, buttons, sliders, and a page's main result and its line in a chart, nothing else.
 2. Green and red mean gain and loss. Never use them for status, errors, success messages or decoration. A neutral status uses `dim` gray. Exception: the API status dot is green when connected.
 3. Do not add a color without adding a token here and in `index.css`.
 
@@ -63,7 +63,7 @@ Use the shared `Card` component (`frontend/src/shared/Card.tsx`) rather than sty
 
 ## Footer
 
-- Top border `border-line`, `text-xs text-dim`.
+- Top border `border-line`, `text-xs text-muted`.
 - Always shows: "For education only. Not financial advice."
 
 ## Content rules

@@ -23,6 +23,7 @@ def test_returns_one_row_per_year():
     assert len(years) == 11
     assert years[-1] == {
         "year": 10,
+        "added": "12000.00",
         "contributions": "22000.00",
         "balance": "36776.69",
         "gains": "14776.69",
@@ -44,5 +45,18 @@ def test_adjusts_for_inflation():
 
 
 def test_rejects_too_many_years():
-    response = client.post(URL, json=NORMAL | {"years": 61})
+    response = client.post(URL, json=NORMAL | {"years": 201})
     assert response.status_code == 422
+
+
+def test_accepts_every_input_at_its_maximum():
+    """Check that the largest allowed inputs don't crash the calculation."""
+    largest = {
+        "initial_amount": "1000000000000",
+        "monthly_contribution": "1000000000000",
+        "years": 200,
+        "annual_return": "10",
+        "inflation": "10",
+    }
+    response = client.post(URL, json=largest)
+    assert response.status_code == 200
