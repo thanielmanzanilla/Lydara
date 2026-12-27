@@ -4,10 +4,13 @@ from fastapi import FastAPI, Response
 
 from app.config import Settings
 from app.database import check_database
+from app.modules.tools.router import router as tools_router
 
 app = FastAPI()
 # Loaded at startup, so a wrong setting stops the app right away.
 settings = Settings()
+
+app.include_router(tools_router)
 
 
 @app.get("/api/v1/health")

@@ -1,0 +1,34 @@
+"""Tests for the growth calculator endpoint."""
+
+from fastapi.testclient import TestClient
+
+from app.main import app
+
+client = TestClient(app)
+
+URL = "/api/v1/tools/growth-projection"
+NORMAL = {
+    "initial_amount": "10000.00",
+    "monthly_contribution": "100.00",
+    "years": 10,
+    "annual_return": "0.07",
+}
+
+
+def test_returns_one_row_per_year():
+    response = client.post(URL, json=NORMAL)
+
+    assert response.status_code == 200
+    years = response.json()["years"]
+    assert len(years) == 11
+    assert years[-1] == {
+        "year": 10,
+        "contributions": "22000.00",
+        "balance": "36776.69",
+        "gains": "14776.69",
+    }
+
+
+def test_rejects_too_many_years():
+    response = client.post(URL, json=NORMAL | {"years": 61})
+    assert response.status_code == 422
