@@ -4,12 +4,13 @@ Lydara is a desktop-first web app for researching US stocks and ETFs, tracking a
 
 The design lives in `docs/architecture.md`. Read it before changing structure.
 
-Status: milestone M1 (growth calculator). The calculator math is written and tested, but there's no calculator endpoint or page yet. The backend also has a health check, the frontend has a page shell, and CI runs on every pull request.
+Status: milestone M1 (growth calculator). The calculator math and its endpoint, `POST /api/v1/tools/growth-projection`, are written and tested, but there's no calculator page yet. The backend also has a health check, the frontend has a page shell, and CI runs on every pull request.
 
 ## Folders
 
 - `backend/app/`: FastAPI app. `main.py` (app and `/api/v1/health`), `config.py` (settings), `database.py` (database check).
 - `backend/app/domain/`: financial math. `growth.py` is the growth calculator math.
+- `backend/app/modules/tools/`: the calculator tools. `schemas.py` has the growth calculator's input and output models, and `router.py` has its endpoint.
 - `backend/tests/`: pytest tests.
 - `backend/scripts/`: helper scripts, such as `check_db.py`.
 - `frontend/src/app/`: the root `App` component.
@@ -19,7 +20,7 @@ Status: milestone M1 (growth calculator). The calculator math is written and tes
 - `.github/workflows/ci.yml`: the checks that run in CI.
 - `compose.yaml`: local containers `db`, `api` and `web`.
 
-Section 15 of `docs/architecture.md` shows the planned layout. Some of its folders, such as `backend/app/modules/` and `infra/`, don't exist yet.
+Section 15 of `docs/architecture.md` shows the planned layout. Some of its folders, such as `backend/app/db/` and `infra/`, don't exist yet.
 
 ## Commands
 
