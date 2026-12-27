@@ -9,12 +9,15 @@ class GrowthRequest(BaseModel):
     """What the growth calculator accepts.
 
     Attributes:
-        initial_amount: The starting amount, in dollars.
-        monthly_contribution: The amount added each month, in dollars.
-        years: How many years the money grows.
-        annual_return: The yearly return as a decimal, so 7% is 0.07.
-        inflation: The yearly rise in prices as a decimal, so 2% is 0.02. It's
-            optional, and 0 means prices don't change.
+        initial_amount: The starting amount, in dollars. From 0 to 1 trillion.
+        monthly_contribution: The amount added each month, in dollars. From 0 to
+            1 trillion.
+        years: How many years the money grows. A whole number from 1 to 200.
+        annual_return: The yearly return as a decimal, so 7% is 0.07. From -0.99
+            to 10, which is -99% to 1,000%.
+        inflation: The yearly rise in prices as a decimal, so 2% is 0.02. From 0
+            to 10, which is 0% to 1,000%. It's optional, and 0 means prices don't
+            change.
     """
 
     # These limits must match the ones in
