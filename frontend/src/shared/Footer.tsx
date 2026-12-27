@@ -1,3 +1,4 @@
+/** Shows the disclaimer at the bottom of every page. */
 export function Footer() {
   return (
     <footer className="border-t border-line">
