@@ -4,7 +4,48 @@ Lydara is a desktop-first web app for researching US stocks and ETFs, tracking a
 
 The design lives in `docs/architecture.md`. Read it before changing structure.
 
-Status: milestone M0 (repo setup). No application code or build commands yet.
+Status: milestone M0 (repo setup). The backend has a health check, the frontend has a page shell, and CI runs on every pull request. No product features yet.
+
+## Folders
+
+- `backend/app/`: FastAPI app. `main.py` (app and `/api/v1/health`), `config.py` (settings), `database.py` (database check).
+- `backend/tests/`: pytest tests.
+- `backend/scripts/`: helper scripts, such as `check_db.py`.
+- `frontend/src/app/`: the root `App` component.
+- `frontend/src/features/<feature>/`: pages and components for one feature. Only `home/` so far.
+- `frontend/src/shared/`: components used by several features.
+- `docs/`: `architecture.md`, `design.md` (UI rules and colors) and `adr/` (decision records).
+- `.github/workflows/ci.yml`: the checks that run in CI.
+- `compose.yaml`: local containers `db`, `api` and `web`.
+
+Section 15 of `docs/architecture.md` shows the planned layout. Folders such as `backend/app/domain/` and `infra/` don't exist yet.
+
+## Commands
+
+First-time setup: copy `.env.example` to `.env` in the repo root and set the same password in both variables.
+
+**Everything** (from the repo root)
+
+- Run: `docker compose up --build`. The app is at http://localhost:5173 and the API at http://localhost:8000.
+- Run only the database: `docker compose up -d db`
+- Stop: `docker compose down`. Never add `-v`: it deletes the database.
+
+**Backend** (from `backend/`)
+
+- Install: `uv sync`
+- Run: `uv run fastapi dev` (port 8000, so stop the `api` container first)
+- Test: `uv run pytest`
+- Lint: `uv run ruff check .`
+- Check formatting: `uv run ruff format --check .` (remove `--check` to fix it)
+- Check the database connection: `uv run python -m scripts.check_db`
+
+**Frontend** (from `frontend/`)
+
+- Install: `npm ci`
+- Run: `npm run dev` (port 5173, so stop the `web` container first)
+- Lint: `npm run lint`
+- Type-check and build: `npm run build`
+- Test: no frontend tests yet
 
 ## How to work
 
